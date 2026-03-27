@@ -1,0 +1,24 @@
+providers:
+  - Workbench\App\Providers\Filament\AdminPanelProvider
+
+migrations:
+  - workbench/database/migrations
+
+seeders:
+  - Workbench\Database\Seeders\DatabaseSeeder
+
+env:
+  - APP_URL=http://localhost:8000
+  - CACHE_STORE=file
+
+workbench:
+  start: /
+  install: true
+  build:
+    - asset-publish
+    - storage-link
+    - create-sqlite-db
+    - db-wipe
+    - migrate-fresh
+  discovers:
+    web: true
