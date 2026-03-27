@@ -1,0 +1,107 @@
+{
+    "name": "bambamboole/filament-blog",
+    "description": "A blog package for Filament, built on top of filament-pages with blocks, SEO, tags, and RSS feed support",
+    "keywords": [
+        "bambamboole",
+        "laravel",
+        "filamentphp",
+        "filament",
+        "filament-plugin",
+        "filament-blog",
+        "blog"
+    ],
+    "homepage": "https://github.com/bambamboole/filament-blog",
+    "support": {
+        "issues": "https://github.com/bambamboole/filament-blog/issues",
+        "source": "https://github.com/bambamboole/filament-blog"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Manuel Christlieb",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "bambamboole/filament-pages": "^0.4",
+        "spatie/laravel-feed": "^4.5",
+        "spatie/laravel-package-tools": "^1.15.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^3.7|^4.0",
+        "pestphp/pest-plugin-arch": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+        "pestphp/pest-plugin-livewire": "^3.0|^4.0",
+        "larastan/larastan": "^3.2",
+        "rector/rector": "^2.3",
+        "spatie/laravel-ray": "^1.26"
+    },
+    "autoload": {
+        "psr-4": {
+            "Bambamboole\\FilamentBlog\\": "src/",
+            "Bambamboole\\FilamentBlog\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Bambamboole\\FilamentBlog\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/",
+            "Workbench\\Database\\Factories\\": "workbench/database/factories/",
+            "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "@clear",
+            "@prepare",
+            "@php ./vendor/bin/testbench package:discover --ansi"
+        ],
+        "lint": "pint",
+        "rector": "rector",
+        "test": "pest",
+        "test:lint": "pint --test",
+        "phpstan": "./vendor/bin/phpstan analyse",
+        "phpstan:baseline": "vendor/bin/phpstan analyse --generate-baseline",
+        "clear": [
+            "rm -rf vendor/orchestra/testbench-core/laravel/database/migrations",
+            "rm -rf vendor/orchestra/testbench-core/laravel/database/database.sqlite",
+            "@php vendor/bin/testbench package:purge-skeleton --ansi"
+        ],
+        "prepare": "@php vendor/bin/testbench package:discover --ansi",
+        "build": "@php vendor/bin/testbench workbench:build --ansi",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@build",
+            "@php vendor/bin/testbench serve --ansi"
+        ],
+        "all": [
+            "@rector",
+            "@phpstan",
+            "@lint",
+            "@test"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Bambamboole\\FilamentBlog\\FilamentBlogServiceProvider"
+            ],
+            "aliases": {
+                "FilamentBlog": "Bambamboole\\FilamentBlog\\Facades\\FilamentBlog"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "composer/package-versions-deprecated": true,
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
