@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 namespace Bambamboole\FilamentBlog;
 
 use Bambamboole\FilamentBlog\Filament\Resources\PostResource;
@@ -67,7 +66,7 @@ class FilamentBlogPlugin implements Plugin
         $hasFilamentPeek = collect($panel->getPlugins())
             ->contains(fn (Plugin $plugin): bool => $plugin instanceof FilamentPeekPlugin);
 
-        if (! $hasFilamentPeek) {
+        if (!$hasFilamentPeek) {
             $panel->plugin(FilamentPeekPlugin::make());
         }
     }

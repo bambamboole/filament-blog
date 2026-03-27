@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 namespace Bambamboole\FilamentBlog\Facades;
 
 use Bambamboole\FilamentBlog\Services\FilamentBlogService;

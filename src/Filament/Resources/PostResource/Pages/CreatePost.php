@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 namespace Bambamboole\FilamentBlog\Filament\Resources\PostResource\Pages;
 
 use Bambamboole\FilamentBlog\Filament\Resources\PostResource;

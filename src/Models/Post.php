@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 namespace Bambamboole\FilamentBlog\Models;
 
 use Bambamboole\FilamentBlog\Database\Factories\PostFactory;
@@ -108,7 +107,7 @@ class Post extends Page implements Feedable
             ?: $this->getFirstMediaUrl('og-image')
             ?: null;
 
-        if (! $ogImageUrl) {
+        if (!$ogImageUrl) {
             $defaultPath = FilamentPages::seoDefaults()['default_og_image'];
 
             if ($defaultPath) {

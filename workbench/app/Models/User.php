@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 namespace Workbench\App\Models;
 
 use Filament\Models\Contracts\FilamentUser;

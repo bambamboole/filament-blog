@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 namespace Bambamboole\FilamentBlog\Services;
 
 use Bambamboole\FilamentBlog\Http\Controllers\BlogController;
@@ -34,7 +33,7 @@ class FilamentBlogService
             'grace' => 900,
         ]);
 
-        if (! $config['enabled']) {
+        if (!$config['enabled']) {
             return [];
         }
 

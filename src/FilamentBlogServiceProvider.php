@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 namespace Bambamboole\FilamentBlog;
 
 use Bambamboole\FilamentBlog\Services\FilamentBlogService;
@@ -55,7 +54,7 @@ class FilamentBlogServiceProvider extends PackageServiceProvider
     {
         $feedConfig = config('filament-blog.feed', []);
 
-        if (! ($feedConfig['enabled'] ?? false)) {
+        if (!($feedConfig['enabled'] ?? false)) {
             return;
         }
 

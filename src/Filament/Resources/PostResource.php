@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 namespace Bambamboole\FilamentBlog\Filament\Resources;
 
 use Bambamboole\FilamentBlog\Filament\Resources\PostResource\Pages;
@@ -57,7 +56,7 @@ class PostResource extends Resource
                 Section::make()->columnSpan(2)->schema([
                     TextInput::make('title')
                         ->afterStateUpdated(function (Get $get, Set $set, ?string $state): void {
-                            if (! $get('is_slug_changed_manually') && filled($state)) {
+                            if (!$get('is_slug_changed_manually') && filled($state)) {
                                 $set('slug', Str::slug($state));
                             }
                         })
