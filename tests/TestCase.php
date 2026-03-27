@@ -5,7 +5,6 @@ namespace Bambamboole\FilamentBlog\Tests;
 
 use Bambamboole\FilamentBlog\Facades\FilamentBlog;
 use Bambamboole\FilamentBlog\FilamentBlogServiceProvider;
-use Bambamboole\FilamentBlog\Tests\Fixtures\TestPanelProvider;
 use Bambamboole\FilamentPages\FilamentPagesServiceProvider;
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
@@ -27,6 +26,7 @@ use Pboivin\FilamentPeek\FilamentPeekServiceProvider;
 use RalphJSmit\Laravel\SEO\LaravelSEOServiceProvider;
 use Spatie\MediaLibrary\MediaLibraryServiceProvider;
 use Spatie\ResponseCache\ResponseCacheServiceProvider;
+use Workbench\App\Providers\Filament\AdminPanelProvider;
 
 class TestCase extends Orchestra
 {
@@ -51,7 +51,7 @@ class TestCase extends Orchestra
         return [
             FilamentPagesServiceProvider::class,
             FilamentBlogServiceProvider::class,
-            TestPanelProvider::class,
+            AdminPanelProvider::class,
             BladeHeroiconsServiceProvider::class,
             BladeIconsServiceProvider::class,
             ActionsServiceProvider::class,
