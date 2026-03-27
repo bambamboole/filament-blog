@@ -7,12 +7,10 @@ use Bambamboole\FilamentBlog\Models\Post;
 use Bambamboole\FilamentPages\Database\Factories\PageFactory;
 use Illuminate\Support\Str;
 
-/** @extends PageFactory */
 class PostFactory extends PageFactory
 {
     protected $model = Post::class;
 
-    /** @return array<string, mixed> */
     public function definition(): array
     {
         $title = fake()->unique()->sentence();

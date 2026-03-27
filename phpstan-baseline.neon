@@ -1,7 +1,13 @@
 parameters:
-    ignoreErrors:
-        -
-            message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
-            identifier: larastan.noEnvCallsOutsideOfConfig
-            count: 1
-            path: config/filament-blog.php
+	ignoreErrors:
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: config/filament-blog.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Post.php

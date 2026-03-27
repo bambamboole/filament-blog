@@ -12,7 +12,6 @@ class TagFactory extends Factory
 {
     protected $model = Tag::class;
 
-    /** @return array<string, mixed> */
     public function definition(): array
     {
         $name = fake()->unique()->word();

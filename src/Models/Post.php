@@ -9,12 +9,15 @@ use Bambamboole\FilamentPages\Models\Page;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Carbon;
 use RalphJSmit\Laravel\SEO\Support\SEOData;
 use Spatie\Feed\Feedable;
 use Spatie\Feed\FeedItem;
 
 /**
  * @property ?string $excerpt
+ * @property Carbon $updated_at
+ * @property Carbon $created_at
  */
 class Post extends Page implements Feedable
 {
@@ -63,7 +66,7 @@ class Post extends Page implements Feedable
         $wordCount = 0;
 
         foreach ($this->blocks ?? [] as $block) {
-            $data = $block['data'] ?? [];
+            $data = $block['data'];
             foreach ($data as $value) {
                 if (is_string($value)) {
                     $wordCount += str_word_count(strip_tags($value));
@@ -134,7 +137,7 @@ class Post extends Page implements Feedable
             ->summary($this->excerpt ?? '')
             ->updated($this->updated_at)
             ->link(url($this->path()))
-            ->authorName($this->author?->name ?? '');
+            ->authorName($this->author->name ?? '');
     }
 
     /** @return Collection<int, static> */
