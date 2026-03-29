@@ -20,6 +20,6 @@ class TagController
             ->orderByDesc('published_at')
             ->paginate(config('filament-blog.pagination.per_page', 10));
 
-        return view('filament-blog::tags.show', compact('tag', 'posts'));
+        return view('filament-blog::tags.show', ['tag' => $tag, 'posts' => $posts]);
     }
 }

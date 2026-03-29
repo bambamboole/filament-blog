@@ -16,7 +16,7 @@ class BlogController
             ->orderByDesc('published_at')
             ->paginate(config('filament-blog.pagination.per_page', 10));
 
-        return view('filament-blog::blog.index', compact('posts'));
+        return view('filament-blog::blog.index', ['posts' => $posts]);
     }
 
     public function show(string $slug): View
@@ -27,6 +27,6 @@ class BlogController
             ->where('slug', $slug)
             ->firstOrFail();
 
-        return view('filament-blog::blog.show', compact('post'));
+        return view('filament-blog::blog.show', ['post' => $post]);
     }
 }

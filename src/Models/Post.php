@@ -121,11 +121,11 @@ class Post extends Page implements Feedable
         return new SEOData(
             title: $this->title,
             description: $this->excerpt,
+            author: $this->author?->name,
             image: $ogImageUrl,
-            type: 'article',
             published_time: $this->published_at,
             modified_time: $this->updated_at,
-            author: $this->author?->name,
+            type: 'article',
         );
     }
 

@@ -36,32 +36,36 @@
 @endpush
 
 @section('content')
-    <main>
+    <main class="py-3">
         <article>
-            <header>
-                <div>
-                    <span>{{ $post->published_at->toFormattedDayDateString() }}</span>
-                    <span>{{ $post->readingTime() }} min read</span>
+            <header class="mb-4">
+                <div class="flex justify-between mb-6">
+                    <div class="text-grey-dark">{{ $post->published_at?->toFormattedDayDateString() }}</div>
+                    <div class="font-bold tracking-wide text-grey-dark uppercase text-sm">
+                        {{ $post->readingTime() }} min read
+                    </div>
                 </div>
 
-                <h1>{{ $post->title }}</h1>
+                <h1 class="text-grey-dark font-condensed font-bold text-4xl mb-4">{{ $post->title }}</h1>
 
                 @if($post->getFeaturedImageUrl())
-                    <img src="{{ $post->getFeaturedImageUrl() }}" alt="{{ $post->title }}">
+                    <div class="article-image flex justify-center">
+                        <img src="{{ $post->getFeaturedImageUrl() }}" alt="{{ $post->title }}">
+                    </div>
                 @endif
 
                 @if($post->tags->isNotEmpty())
-                    <div>
+                    <div class="mb-4 pt-6 pb-6 border-b-2 border-slate">
                         @foreach($post->tags as $tag)
                             <a href="{{ route('filament-blog.tag', $tag->slug) }}">
-                                <span>{{ $tag->name }}</span>
+                                <span class="text-sm text-white bg-grey-dark py-1 px-2 mr-2">{{ $tag->name }}</span>
                             </a>
                         @endforeach
                     </div>
                 @endif
             </header>
 
-            <div>
+            <div class="py-4 text-xl leading-normal font-serif">
                 {!! $post->renderBlocks() !!}
             </div>
         </article>

@@ -26,6 +26,7 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Support\Str;
 
 class PostResource extends Resource
@@ -34,21 +35,25 @@ class PostResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'title';
 
+    #[\Override]
     public static function getNavigationIcon(): string|\BackedEnum|null
     {
         return FilamentBlogPlugin::get()->getNavigationIcon();
     }
 
+    #[\Override]
     public static function getNavigationGroup(): ?string
     {
         return FilamentBlogPlugin::get()->getNavigationGroup();
     }
 
+    #[\Override]
     public static function getNavigationSort(): ?int
     {
         return FilamentBlogPlugin::get()->getNavigationSort();
     }
 
+    #[\Override]
     public static function form(Schema $schema): Schema
     {
         $contentSchema = [
@@ -103,6 +108,7 @@ class PostResource extends Resource
         );
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -140,13 +146,11 @@ class PostResource extends Resource
                         'draft' => 'Draft',
                         'scheduled' => 'Scheduled',
                     ])
-                    ->query(function ($query, array $data) {
-                        return match ($data['value']) {
-                            'published' => $query->whereNotNull('published_at')->where('published_at', '<=', now()),
-                            'draft' => $query->whereNull('published_at'),
-                            'scheduled' => $query->whereNotNull('published_at')->where('published_at', '>', now()),
-                            default => $query,
-                        };
+                    ->query(fn (EloquentBuilder $query, array $data) => match ($data['value']) {
+                        'published' => $query->whereNotNull('published_at')->where('published_at', '<=', now()),
+                        'draft' => $query->whereNull('published_at'),
+                        'scheduled' => $query->whereNotNull('published_at')->where('published_at', '>', now()),
+                        default => $query,
                     }),
                 Tables\Filters\SelectFilter::make('tags')
                     ->relationship('tags', 'name')
@@ -163,11 +167,13 @@ class PostResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

@@ -18,7 +18,7 @@
 @endpush
 
 @section('content')
-    <main>
+    <main class="py-3">
         @foreach($posts as $post)
             @include('filament-blog::blog.partials.excerpt')
         @endforeach

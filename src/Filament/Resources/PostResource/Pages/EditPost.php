@@ -24,6 +24,7 @@ class EditPost extends EditRecord
         return 'post';
     }
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [
